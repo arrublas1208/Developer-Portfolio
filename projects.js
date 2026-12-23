@@ -8,12 +8,12 @@ window.PROJECT_CATS = {
 };
 
 window.PROJECTS = [
-  // ---------- Destacados ----------
+  // ribbon: orden en la cinta 3D; su portada es media/proyectos/<id>.jpg (y .mp4 si video: true)
   {
-    id: 'queuly', cat: 'full', featured: true, wide: true, year: '2026', private: true,
+    id: 'queukly', cat: 'full', ribbon: 1, video: true, live: 'https://queukly.lat', year: '2026', private: true,
     stack: ['Java 21', 'Spring Boot', 'React 19', 'PostgreSQL', 'Docker', 'Linux VPS', 'SSH'],
     flow: { es: ['Reserva por QR', 'API Spring Boot', 'Lock en PostgreSQL', 'WhatsApp al cliente'], en: ['QR booking', 'Spring Boot API', 'PostgreSQL lock', 'WhatsApp to client'] },
-    title: { es: 'Queuly — SaaS de reservas y turnos', en: 'Queuly — Booking & queue SaaS' },
+    title: { es: 'Queukly — SaaS de reservas y turnos', en: 'Queukly — Booking & queue SaaS' },
     desc: {
       es: 'SaaS multi-tenant para barberías y salones: agenda, fila virtual, membresías y confirmaciones automáticas por WhatsApp.',
       en: 'Multi-tenant SaaS for barbershops and salons: scheduling, virtual queue, memberships and automatic WhatsApp confirmations.'
@@ -28,7 +28,25 @@ window.PROJECTS = [
     }
   },
   {
-    id: 'ops-agent', cat: 'ia', featured: true, year: '2026', private: true,
+    id: 'mesgora', cat: 'full', ribbon: 2, video: true, year: '2026', private: true,
+    stack: ['Rust', 'Axum', 'Tokio', 'SQLite', 'WebSocket', 'rustls'],
+    flow: { es: ['QR firmado de la mesa', 'Servidor Rust en el local', 'Comanda en cocina', 'Pago confirmado en caja'], en: ['Signed table QR', 'Rust server on site', 'Kitchen ticket', 'Payment confirmed at till'] },
+    title: { es: 'Mesgora — pedidos y pagos desde la mesa', en: 'Mesgora — order and pay from the table' },
+    desc: {
+      es: 'Sistema para restaurantes en un solo binario de Rust: el cliente pide y paga por QR, y todo sigue funcionando si se cae internet.',
+      en: 'Restaurant system in a single Rust binary: guests order and pay by QR, and everything keeps working when the internet drops.'
+    },
+    long: {
+      es: 'Un equipo del local corre el servidor en Rust (Axum y Tokio), guarda todo en SQLite y sirve por el WiFi las pantallas de salón, cocina, caja, pagos y administración. Todas se actualizan en tiempo real por WebSocket. El cliente escanea el QR de su mesa, pide por rondas, divide la cuenta y paga por QR Bre-B; la caja confirma cada pago.',
+      en: 'A machine on site runs the Rust server (Axum and Tokio), stores everything in SQLite and serves the floor, kitchen, till, payments and admin screens over WiFi. They all update in real time over WebSocket. Guests scan their table QR, order in rounds, split the bill and pay by Bre-B QR; the till confirms each payment.'
+    },
+    highlights: {
+      es: ['QR firmados con HMAC: una mesa sin confirmar no envía nada a cocina', 'HTTPS en la red local con autoridad certificadora propia, sin depender de un dominio', 'PIN con argon2, permisos por rol revisados en el servidor y bitácora de anulaciones y pagos'],
+      en: ['HMAC-signed QR codes: an unconfirmed table cannot send anything to the kitchen', 'HTTPS on the local network with its own certificate authority, no domain required', 'argon2 PINs, role permissions checked on the server and an audit log for voids and payments']
+    }
+  },
+  {
+    id: 'ops-agent', cat: 'ia', ribbon: 4, year: '2026', private: true,
     stack: ['Claude', 'Agent Skills', 'n8n', 'MySQL', 'RAG'],
     flow: { es: ['Ticket / proyecto', 'Agente + Skill', 'n8n · MySQL', 'Aprobación humana'], en: ['Ticket / project', 'Agent + Skill', 'n8n · MySQL', 'Human approval'] },
     title: { es: 'Agente de operaciones con Skills', en: 'Operations agent with Skills' },
@@ -46,7 +64,7 @@ window.PROJECTS = [
     }
   },
   {
-    id: 'n8n-crm', cat: 'auto', featured: true, year: '2026', private: true,
+    id: 'n8n-crm', cat: 'auto', ribbon: 7, year: '2026', private: true,
     stack: ['n8n', 'Webhooks', 'REST APIs', 'JavaScript'],
     flow: { es: ['Formulario', 'Webhook n8n', 'CRM: prospecto → cliente', 'Reunión agendada'], en: ['Form', 'n8n webhook', 'CRM: lead → client', 'Meeting booked'] },
     title: { es: 'Onboarding comercial en n8n', en: 'Sales onboarding in n8n' },
@@ -64,7 +82,7 @@ window.PROJECTS = [
     }
   },
   {
-    id: 'marketplace', cat: 'full', featured: true, year: '2025', private: true,
+    id: 'marketplace', cat: 'full', ribbon: 3, year: '2025', private: true,
     stack: ['Spring Boot 3', 'Next.js', 'Kafka', 'Redis', 'Elasticsearch', 'Caddy'],
     flow: { es: ['Tienda Next.js', 'API hexagonal', 'Kafka · Redis · ES', 'Factura electrónica'], en: ['Next.js store', 'Hexagonal API', 'Kafka · Redis · ES', 'E-invoice'] },
     title: { es: 'Marketplace multi-tenant', en: 'Multi-tenant marketplace' },
@@ -82,7 +100,7 @@ window.PROJECTS = [
     }
   },
   {
-    id: 'playwright-loaders', cat: 'auto', featured: true, year: '2025', private: true,
+    id: 'playwright-loaders', cat: 'auto', ribbon: 5, year: '2025', private: true,
     stack: ['Node.js', 'Playwright', 'Python', 'Excel'],
     flow: { es: ['Excel / JSON', 'Validación', 'Bot Playwright', 'ERP en producción'], en: ['Excel / JSON', 'Validation', 'Playwright bot', 'Production ERP'] },
     title: { es: 'Bots de carga masiva con Playwright', en: 'Playwright bulk-loading bots' },
@@ -172,7 +190,7 @@ window.PROJECTS = [
     highlights: { es: ['Arrastrar y soltar', 'Reporte Excel listo para revisar'], en: ['Drag and drop', 'Review-ready Excel report'] }
   },
   {
-    id: 'palmgis', cat: 'desk', year: '2026', private: true,
+    id: 'palmgis', cat: 'desk', ribbon: 6, year: '2026', private: true,
     stack: ['Python', 'PyQt6', 'GeoPandas', 'Shapely'],
     title: { es: 'PalmGIS — cartografía de plantaciones', en: 'PalmGIS — plantation mapping' },
     desc: { es: 'App de escritorio que carga shapefiles sobre imagen satelital y audita líneas y palmas.', en: 'Desktop app that loads shapefiles over satellite imagery and audits rows and palms.' },
@@ -239,10 +257,10 @@ window.PROJECTS = [
     highlights: { es: ['Dockerfile multi-stage', 'Despliegue continuo en Render'], en: ['Multi-stage Dockerfile', 'Continuous deploy on Render'] }
   },
   {
-    id: 'orivcorp', cat: 'full', year: '2026', private: true,
+    id: 'orvicorp', cat: 'full', ribbon: 8, video: true, year: '2026', private: true,
     stack: ['React 19', 'TypeScript', 'Tailwind', 'Motion'],
-    title: { es: 'Orivcorp — sitio de estudio', en: 'Orivcorp — studio site' },
-    desc: { es: 'Landing de mi estudio con video HLS de fondo, animaciones y un mockup animado del dashboard de Queuly.', en: 'Landing for my studio with HLS video background, animations and an animated Queuly dashboard mockup.' },
+    title: { es: 'Orvicorp — sitio de estudio', en: 'Orvicorp — studio site' },
+    desc: { es: 'Landing de mi estudio con video HLS de fondo, animaciones y un mockup animado del dashboard de Queukly.', en: 'Landing for my studio with HLS video background, animations and an animated Queukly dashboard mockup.' },
     long: {
       es: 'Sitio de marketing en React 19 + Vite con secciones de servicios y automatización, animaciones con Motion y video por streaming HLS.',
       en: 'Marketing site in React 19 + Vite with services and automation sections, Motion animations and HLS video streaming.'
@@ -250,7 +268,7 @@ window.PROJECTS = [
     highlights: { es: ['Video HLS con hls.js', 'Animaciones con Motion'], en: ['HLS video with hls.js', 'Motion animations'] }
   },
   {
-    id: 'gestor-turnos', cat: 'desk', year: '2025', image: 'img/gestor-turnos.png',
+    id: 'gestor-turnos', cat: 'desk', year: '2025',
     stack: ['Electron', 'JavaScript', 'Excel'],
     repo: 'https://github.com/arrublas1208/GESTOR-TURNOS',
     title: { es: 'Gestor de Turnos (Electron)', en: 'Shift Scheduler (Electron)' },
@@ -262,7 +280,7 @@ window.PROJECTS = [
     highlights: { es: ['Instalador y versión portable'], en: ['Installer and portable build'] }
   },
   {
-    id: 'happyfeet', cat: 'back', year: '2025', image: 'img/HAPPY-FEET.png',
+    id: 'happyfeet', cat: 'back', year: '2025',
     stack: ['Java', 'MVC', 'MySQL', 'SOLID'],
     repo: 'https://github.com/arrublas1208/HAPPY-FEET',
     title: { es: 'HappyFeet Veterinaria', en: 'HappyFeet Veterinary' },
@@ -274,7 +292,7 @@ window.PROJECTS = [
     highlights: { es: ['Patrones de diseño y SOLID'], en: ['Design patterns and SOLID'] }
   },
   {
-    id: 'acme', cat: 'full', year: '2025', image: 'img/ACME-BANCK.png',
+    id: 'acme', cat: 'full', year: '2025',
     stack: ['JavaScript', 'Firebase'],
     repo: 'https://github.com/arrublas1208/Acme-Bank',
     title: { es: 'Acme Bank', en: 'Acme Bank' },
@@ -286,7 +304,7 @@ window.PROJECTS = [
     highlights: { es: ['Validaciones y diseño responsivo'], en: ['Validation and responsive design'] }
   },
   {
-    id: 'sql', cat: 'data', year: '2025', image: 'img/MYSQL.png',
+    id: 'sql', cat: 'data', year: '2025',
     stack: ['MySQL', 'SQL'],
     repo: 'https://github.com/arrublas1208/PROYECTO_SQL',
     title: { es: 'Proyecto SQL', en: 'SQL Project' },
@@ -295,7 +313,7 @@ window.PROJECTS = [
     highlights: { es: ['Modelado relacional'], en: ['Relational modeling'] }
   },
   {
-    id: 'poblacion', cat: 'data', year: '2025', image: 'img/SISTEMA-GESTION-POBLACION.png',
+    id: 'poblacion', cat: 'data', year: '2025',
     stack: ['Python', 'JSON'],
     repo: 'https://github.com/arrublas1208/Sistema-de-Gestion-de-Poblacion-PY',
     title: { es: 'Sistema de Gestión de Población', en: 'Population Management System' },
@@ -304,7 +322,7 @@ window.PROJECTS = [
     highlights: { es: ['Sin dependencias externas'], en: ['No external dependencies'] }
   },
   {
-    id: 'bodas', cat: 'full', year: '2025', image: 'img/PLANIFICADOR-BODAS.png',
+    id: 'bodas', cat: 'full', year: '2025',
     stack: ['HTML', 'CSS'],
     repo: 'https://github.com/arrublas1208/Planificador-de-Bodas',
     title: { es: 'Fotografía de Bodas', en: 'Wedding Photography' },

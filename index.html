@@ -1,259 +1,156 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Juan José Arrublas — Full Stack, Automatización e IA</title>
-  <meta name="description" content="Juan José Arrublas — Desarrollador Full Stack y especialista en automatización e IA: agentes, n8n, Playwright, Java/Spring Boot y despliegues en Linux." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Juan José Arrublas | Desarrollador full stack</title>
+  <meta name="description" content="Juan José Arrublas, desarrollador full stack en Colombia. Backend en Java, Spring Boot y Rust, interfaces en React y despliegues en Linux. Queukly, Mesgora y más proyectos.">
+  <meta name="theme-color" content="#050505">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Juan José Arrublas | Desarrollador full stack">
+  <meta property="og:description" content="Backend, interfaz y despliegue de software con el que operan negocios.">
+  <meta property="og:url" content="https://arrublas1208.github.io/Developer-Portfolio/">
+  <meta property="og:image" content="https://arrublas1208.github.io/Developer-Portfolio/media/proyectos/queukly.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-8 0 48 48.5'%3E%3Cpath d='M21.5 0V19.5H31.5V29L10 48.5V28.5H.5V18.5Z' fill='%23999'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700;800&family=Newsreader:ital,wght@1,400;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
-  <!-- Marca el documento como listo para animar: los estados ocultos iniciales solo aplican si hay JS -->
-  <script>
-    document.documentElement.classList.add('anim-ready');
-    // Al recargar, iniciar siempre arriba (evita saltar a una sección por el hash o la restauración de scroll)
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    (function () {
-      try {
-        var nav = performance.getEntriesByType('navigation')[0];
-        var isReload = nav ? nav.type === 'reload'
-          : (performance.navigation && performance.navigation.type === 1);
-        if (isReload && location.hash) {
-          history.replaceState(null, '', location.pathname + location.search);
-        }
-      } catch (e) {}
-    })();
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
 </head>
 <body>
-  <header class="site-header">
-    <nav class="nav">
-      <a href="#inicio" class="logo">JJ Arrublas</a>
-      <div class="nav-links">
-        <a id="nav-about" href="#sobre">Sobre mí</a>
-        <a id="nav-skills" href="#habilidades">Habilidades</a>
-        <a id="nav-projects" href="#proyectos">Proyectos</a>
-        <a id="nav-contact" href="#contacto" class="cta">Contacto</a>
-        <button id="lang-toggle" class="lang-toggle" aria-label="Cambiar idioma">
-          <span class="toggle-track"><span class="toggle-knob"></span></span>
-          <span class="toggle-text">ES</span>
-        </button>
-      </div>
-    </nav>
-  </header>
+  <a class="skip" href="#contenido" data-t="skip">Saltar al contenido</a>
 
-  <!-- Toggle de idioma (siempre visible) -->
-  <div class="lang-float" role="group" aria-label="Idioma">
-    <button type="button" data-lang="es" class="active">ES</button>
-    <button type="button" data-lang="en">EN</button>
-  </div>
-
-  <!-- Hero / Inicio — v0.1 (split-text + Anime.js) -->
-  <section id="inicio" class="hero" aria-label="Bienvenida">
-    <div class="hero-noise" aria-hidden="true"></div>
-    <span class="corner corner-left">0.1 Version</span>
-
-    <div class="hero-inner">
-      <p class="hero-greeting">Hello! <strong>Welcome to My Portfolio</strong></p>
-
-      <h1 class="hero-name" data-text="JUAN JOSE ARRUBLAS" aria-label="Juan Jose Arrublas">JUAN JOSE ARRUBLAS</h1>
-
-      <div class="hero-badge">
-        <span class="spark spark-lg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 0c.9 6.6 4.5 10.2 12 12-7.5 1.8-11.1 5.4-12 12-.9-6.6-4.5-10.2-12-12 7.5-1.8 11.1-5.4 12-12Z"/></svg></span>
-        <span class="spark spark-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 0c.9 6.6 4.5 10.2 12 12-7.5 1.8-11.1 5.4-12 12-.9-6.6-4.5-10.2-12-12 7.5-1.8 11.1-5.4 12-12Z"/></svg></span>
-        <span class="hero-pill">Full Stack · Automation &amp; AI</span>
-        <span class="spark spark-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 0c.9 6.6 4.5 10.2 12 12-7.5 1.8-11.1 5.4-12 12-.9-6.6-4.5-10.2-12-12 7.5-1.8 11.1-5.4 12-12Z"/></svg></span>
-        <span class="spark spark-lg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 0c.9 6.6 4.5 10.2 12 12-7.5 1.8-11.1 5.4-12 12-.9-6.6-4.5-10.2-12-12 7.5-1.8 11.1-5.4 12-12Z"/></svg></span>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><i></i><i></i></button>
+  <nav class="menu" id="menu" aria-hidden="true" aria-label="Menú">
+    <div class="menu-inner">
+      <p class="menu-eyebrow" data-t="menu">Menú</p>
+      <ul class="menu-list">
+        <li><a href="#perfil" data-t="nav_about">Perfil</a></li>
+        <li><a href="#proyectos" data-t="nav_projects">Proyectos</a></li>
+        <li><a href="#stack" data-t="nav_stack">Stack</a></li>
+        <li><a href="#contacto" data-t="nav_contact">Contacto</a></li>
+      </ul>
+      <div class="menu-foot">
+        <a class="pill" href="#contacto"><span data-t="talk">Hablemos</span></a>
+        <a class="ghost" href="https://queukly.lat" target="_blank" rel="noreferrer" data-t="live">Ver Queukly en vivo</a>
       </div>
     </div>
+  </nav>
+
+  <!-- 1. Portada -->
+  <section class="stage" id="inicio">
+    <div class="plate">
+      <video class="plate-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+        <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260808_112712_da9d53df-6d27-4b12-bdf6-aa9dc2622bdf.mp4" type="video/mp4">
+      </video>
+    </div>
+    <header class="topbar">
+      <nav class="links" aria-label="Principal">
+        <a href="#perfil" data-t="nav_about">Perfil</a><a href="#proyectos" data-t="nav_projects">Proyectos</a><a href="#stack" data-t="nav_stack">Stack</a><a href="#contacto" data-t="nav_contact">Contacto</a>
+      </nav>
+      <button class="lang" type="button" data-lang-toggle aria-label="Switch to English">EN</button>
+      <a class="pill pill-nav" href="#contacto"><span data-t="talk">Hablemos</span></a>
+    </header>
+    <div class="hero">
+      <h1 class="headline"><span>Juan José</span> <span>Arrublas</span></h1>
+      <p class="sub"><span data-t="sub1">Desarrollador full stack. Construyo backend, interfaz</span> <span data-t="sub2">y despliegue de software con el que operan negocios.</span></p>
+      <div class="actions">
+        <a class="pill pill-cta" href="#proyectos"><span data-t="cta">Ver proyectos</span></a>
+        <a class="ghost" href="https://queukly.lat" target="_blank" rel="noreferrer" data-t="live">Ver Queukly en vivo</a>
+      </div>
+    </div>
+    <ul class="logos" aria-label="Tecnologías principales">
+      <li class="lg lg1"><img src="https://cdn.simpleicons.org/springboot/8b8a8a" alt="">Spring Boot</li>
+      <li class="lg lg2"><img src="https://cdn.simpleicons.org/rust/8b8a8a" alt="">Rust</li>
+      <li class="lg lg3"><img src="https://cdn.simpleicons.org/react/8b8a8a" alt="">React</li>
+      <li class="lg lg4"><img src="https://cdn.simpleicons.org/postgresql/8b8a8a" alt="">PostgreSQL</li>
+    </ul>
   </section>
 
-  <!-- About me — estilo tasteskill (tarjetas flotantes con elevación) -->
-  <section id="sobre" class="about-tk">
-    <div class="about-tk-bg" aria-hidden="true"></div>
-    <div class="about-tk-inner">
+  <main id="contenido">
+    <!-- 2. Perfil -->
+    <section class="profile" id="perfil" aria-labelledby="perfil-t">
+      <figure class="portrait"><img src="media/retrato.jpg" width="928" height="1152" alt="Retrato de Juan José Arrublas" loading="lazy" decoding="async"></figure>
+      <div class="profile-copy">
+        <h2 id="perfil-t" data-t="about_h">Diseño los datos, escribo la API, hago la interfaz y dejo el sistema corriendo en un servidor.</h2>
+        <p data-t="about_p">He trabajado en reservas, restaurantes, agroindustria, salud, logística y comercio electrónico. Mi base es Java con Spring Boot y PostgreSQL; uso React en la interfaz, Rust cuando el servidor vive dentro del local del cliente, y agentes de IA y automatizaciones donde le quitan trabajo repetitivo al equipo.</p>
+        <dl class="facts">
+          <div><dt data-t="f1k">Formación</dt><dd data-t="f1v">Programación de software, CampusLands y SENA, 2025</dd></div>
+          <div><dt data-t="f2k">Especialización</dt><dd data-t="f2v">Inteligencia artificial, CampusLands, 2025</dd></div>
+          <div><dt data-t="f3k">Ubicación</dt><dd data-t="f3v">Santander, Colombia. Trabajo remoto, inglés B2</dd></div>
+        </dl>
+        <p class="profile-links"><a href="https://www.linkedin.com/in/juan-jos%C3%A9-arrublas-guti%C3%A9rrez-41906a280/" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://github.com/arrublas1208" target="_blank" rel="noreferrer">GitHub</a></p>
+      </div>
+    </section>
 
-      <!-- Izquierda: foto + tarjetas flotantes -->
-      <div class="about-media sr">
-        <div class="photo-card">
-          <img src="JuanJoseArrublas.jpg" alt="Juan Jose Arrublas" loading="lazy" />
-        </div>
-        <div class="float-card status-card">
-          <span class="dot-live" aria-hidden="true"></span><span id="about-status">Disponible para proyectos</span>
-        </div>
-        <div class="float-card role-card">
-          <span class="role-diamond" aria-hidden="true"></span><span>Full Stack · Automatización e IA</span>
+    <!-- 3. Proyectos: cinta 3D -->
+    <section id="proyectos" aria-labelledby="proy-t">
+      <div id="track">
+        <div class="rib" id="rib">
+          <h2 id="proy-t" class="vh" data-t="projects">Proyectos</h2>
+          <div class="hl" id="l1" aria-hidden="true"><span data-t="l1">HECHO PARA</span></div>
+          <div class="hl" id="l2" aria-hidden="true"><span data-t="l2">OPERAR</span></div>
+          <div id="cap" data-t="cap">Ocho sistemas, del backend a la pantalla.</div>
+          <div id="glow"></div>
+          <div id="cross"><i>+</i></div>
+          <div id="rule"></div>
+          <canvas id="gl" aria-hidden="true"></canvas>
+          <button id="hint" type="button"><span data-t="skipgrid">VER LA CUADRÍCULA</span> &nbsp;→</button>
+          <div class="top">
+            <a class="logo" href="#inicio"><span>J. ARRUBLAS</span></a>
+            <div id="pager"><button type="button" id="pg-prev" aria-label="Volver al perfil">←</button><button type="button" id="pg-next" aria-label="Ir a la cuadrícula">→</button></div>
+            <div class="acts"><a href="#contacto"><i></i><span data-t="talk_up">HABLEMOS</span></a><button type="button" id="rib-menu"><span data-t="menu_up">MENÚ</span><b></b></button></div>
+          </div>
+          <div class="bot">
+            <p id="blurb" data-t="bot">Productos propios y trabajo profesional: reservas, restaurantes, comercio, agro e inteligencia artificial.</p>
+            <div class="mid">BACKEND<s>/</s>FRONTEND<s>/</s><span data-t="mid3">DATOS</span><s>/</s><span data-t="mid4">IA</span></div>
+            <a class="r" href="#indice" data-t="all_up">VER TODOS</a>
+          </div>
+          <div id="hits"></div>
+          <div id="name" aria-hidden="true"></div>
         </div>
       </div>
+    </section>
 
-      <!-- Derecha: tarjeta de contenido -->
-      <div class="about-content sr d1">
-        <span class="about-eyebrow" id="about-eyebrow">01 — Sobre mí</span>
-        <h2 class="about-title">About <span class="serif-italic">me?</span></h2>
-        <p class="about-text" id="about-text">Desarrollo software full-stack de extremo a extremo — de APIs en Java/Spring Boot y NestJS a aplicaciones de escritorio en Electron — sobre bases de datos relacionales bien modeladas en PostgreSQL, con triggers, procedimientos e integridad referencial. Sostengo cada sistema en patrones de diseño, principios SOLID y arquitectura por capas para que escale sin acumular deuda técnica. Lo he aplicado en dominios reales: logística e inventario, nómina, banca en autogestión y e-commerce.</p>
-        <div class="about-tags">
-          <span class="tk-tag">Java · Spring Boot</span>
-          <span class="tk-tag">ZK</span>
-          <span class="tk-tag">n8n</span>
-          <span class="tk-tag">Playwright</span>
-          <span class="tk-tag">Agentes de IA</span>
-          <span class="tk-tag">Linux · SSH</span>
-        </div>
-        <div class="about-actions">
-          <a href="#proyectos" class="tk-btn tk-btn-dark" id="about-cta-projects">Ver proyectos →</a>
-          <a href="#contacto" class="tk-btn tk-btn-light" id="about-cta-contact">Contacto</a>
-          <a href="https://www.linkedin.com/in/juan-jos%C3%A9-arrublas-guti%C3%A9rrez-41906a280/" class="tk-btn tk-btn-light" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-          <a href="https://github.com/arrublas1208" class="tk-btn tk-btn-light" target="_blank" rel="noreferrer">GitHub ↗</a>
-        </div>
+    <!-- 4. Índice -->
+    <section class="wrap index" id="indice" aria-labelledby="ind-t">
+      <div class="sec-head"><h2 id="ind-t" data-t="index_h">Más proyectos</h2><div class="filters" id="filters" role="group" aria-label="Filtrar"></div></div>
+      <ul class="rows" id="rows"></ul>
+    </section>
+
+    <!-- 5. Stack -->
+    <section class="wrap stack" id="stack" aria-labelledby="stk-t">
+      <h2 id="stk-t" data-t="stack_h">Con qué trabajo</h2>
+      <dl id="stack-list"></dl>
+    </section>
+
+    <!-- 6. Contacto -->
+    <section class="wrap contact" id="contacto" aria-labelledby="con-t">
+      <div>
+        <h2 id="con-t" data-t="contact_h">Cuéntame qué necesitas construir</h2>
+        <p data-t="contact_p">Leo cada mensaje. También puedes escribirme directo:</p>
+        <ul class="ways">
+          <li><a href="mailto:arrublas1208@gmail.com">arrublas1208@gmail.com</a></li>
+          <li><a href="tel:+573108051310">+57 310 805 1310</a></li>
+        </ul>
       </div>
-
-    </div>
-  </section>
-
-  <!-- Habilidades / Stack — tarjetas numeradas -->
-  <section id="habilidades" class="tk-section stack-section">
-    <div class="tk-section-inner">
-      <p class="tk-kicker" id="skills-title">Stack &amp; herramientas</p>
-      <div class="stack-grid sr">
-        <div class="skill-card is-active" tabindex="0">
-          <span class="skill-num">01</span>
-          <span class="skill-icon"><img src="https://cdn.simpleicons.org/openjdk/2a1418" alt="" loading="lazy" width="34" height="34"></span>
-          <span class="skill-name">Java</span>
-        </div>
-        <div class="skill-card" tabindex="0">
-          <span class="skill-num">02</span>
-          <span class="skill-icon"><img src="https://cdn.simpleicons.org/springboot" alt="" loading="lazy" width="34" height="34"></span>
-          <span class="skill-name">Spring Boot</span>
-        </div>
-        <div class="skill-card" tabindex="0">
-          <span class="skill-num">03</span>
-          <span class="skill-icon"><img src="https://cdn.simpleicons.org/typescript" alt="" loading="lazy" width="34" height="34"></span>
-          <span class="skill-name">TypeScript</span>
-        </div>
-        <div class="skill-card" tabindex="0">
-          <span class="skill-num">04</span>
-          <span class="skill-icon"><img src="https://cdn.simpleicons.org/react" alt="" loading="lazy" width="34" height="34"></span>
-          <span class="skill-name">React</span>
-        </div>
-        <div class="skill-card" tabindex="0">
-          <span class="skill-num">05</span>
-          <span class="skill-icon"><img src="https://cdn.simpleicons.org/python" alt="" loading="lazy" width="34" height="34"></span>
-          <span class="skill-name">Python</span>
-        </div>
-        <div class="skill-card" tabindex="0">
-          <span class="skill-num">06</span>
-          <span class="skill-icon"><img src="https://cdn.simpleicons.org/postgresql" alt="" loading="lazy" width="34" height="34"></span>
-          <span class="skill-name">PostgreSQL</span>
-        </div>
-        <div class="skill-card" tabindex="0">
-          <span class="skill-num">07</span>
-          <span class="skill-icon"><img src="https://cdn.simpleicons.org/mysql" alt="" loading="lazy" width="34" height="34"></span>
-          <span class="skill-name">MySQL</span>
-        </div>
-        <div class="skill-card" tabindex="0">
-          <span class="skill-num">08</span>
-          <span class="skill-icon"><img src="https://cdn.simpleicons.org/n8n" alt="" loading="lazy" width="34" height="34"></span>
-          <span class="skill-name">n8n</span>
-        </div>
-        <div class="skill-card" tabindex="0">
-          <span class="skill-num">09</span>
-          <span class="skill-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/playwright/playwright-original.svg" alt="" loading="lazy" width="34" height="34"></span>
-          <span class="skill-name">Playwright</span>
-        </div>
-        <div class="skill-card" tabindex="0">
-          <span class="skill-num">10</span>
-          <span class="skill-icon"><img src="https://cdn.simpleicons.org/claude" alt="" loading="lazy" width="34" height="34"></span>
-          <span class="skill-name">Claude · Agentes</span>
-        </div>
-        <div class="skill-card" tabindex="0">
-          <span class="skill-num">11</span>
-          <span class="skill-icon"><img src="https://cdn.simpleicons.org/docker" alt="" loading="lazy" width="34" height="34"></span>
-          <span class="skill-name">Docker</span>
-        </div>
-        <div class="skill-card" tabindex="0">
-          <span class="skill-num">12</span>
-          <span class="skill-icon"><img src="https://cdn.simpleicons.org/linux/2a1418" alt="" loading="lazy" width="34" height="34"></span>
-          <span class="skill-name">Linux · SSH</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Proyectos — casos destacados + índice editorial con filtros -->
-  <section id="proyectos" class="work-section" aria-labelledby="projects-subtitle">
-    <div class="work-noise" aria-hidden="true"></div>
-    <div class="work-inner">
-      <header class="work-head sr">
-        <div>
-          <p class="work-kicker" id="projects-title">03 — Proyectos</p>
-          <h2 class="work-headline" id="projects-subtitle">Sistemas que he <span class="serif-italic">construido</span></h2>
-        </div>
-        <p class="work-lead" id="projects-lead">Agentes de IA, automatizaciones y software full stack que corren en operación real.</p>
-      </header>
-
-      <div class="work-stats sr" id="work-stats" aria-label="Resumen"></div>
-
-      <div class="work-filters sr" id="work-filters" role="group" aria-label="Filtrar proyectos"></div>
-
-      <div class="work-featured" id="work-featured"></div>
-
-      <div class="work-index-head" aria-hidden="true">
-        <span>#</span><span id="idx-h-project">Proyecto</span><span id="idx-h-area">Área</span><span id="idx-h-stack">Stack</span><span></span>
-      </div>
-      <ol class="work-index" id="project-grid"></ol>
-      <div class="work-preview" id="work-preview" aria-hidden="true"><img alt=""></div>
-    </div>
-
-    <div id="project-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Detalle de proyecto">
-      <div class="modal-content" role="document">
-        <button class="modal-close" aria-label="Cerrar">✕</button>
-        <div class="modal-body"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contacto — estilo tasteskill -->
-  <section id="contacto" class="tk-section contact-tk">
-    <div class="tk-section-inner contact-grid">
-      <div class="contact-intro sr">
-        <p class="tk-kicker contact-kicker" id="contact-title">Contacto</p>
-        <h2 class="contact-headline" id="contact-headline">Construyamos algo <span class="serif-italic">juntos</span></h2>
-        <p class="contact-lead" id="contact-subtitle">Conversemos sobre crear experiencias digitales únicas.</p>
-        <div class="contact-links">
-          <a id="contact-linkedin" class="contact-link" href="https://www.linkedin.com/in/juan-jos%C3%A9-arrublas-guti%C3%A9rrez-41906a280/" target="_blank" rel="noreferrer">LinkedIn</a>
-          <a id="contact-github" class="contact-link" href="https://github.com/arrublas1208" target="_blank" rel="noreferrer">GitHub</a>
-          <a id="contact-email" class="contact-link" href="mailto:arrublas1208@gmail.com">Correo</a>
-          <a id="contact-phone" class="contact-link" href="tel:+573108051310">Teléfono</a>
-        </div>
-      </div>
-
-      <form id="contact-form" class="contact-card sr d1" action="https://formspree.io/f/xyyljvpd" method="POST">
-        <div class="form-row">
-          <label id="label-name" for="name">Nombre</label>
-          <input id="name" name="name" type="text" required />
-        </div>
-        <div class="form-row">
-          <label id="label-email" for="email">Correo</label>
-          <input id="email" name="email" type="email" required />
-        </div>
-        <div class="form-row">
-          <label id="label-message" for="message">Mensaje</label>
-          <textarea id="message" name="message" rows="5" placeholder="Escribe tu idea..." required></textarea>
-        </div>
-        <button id="submit-button" class="tk-btn tk-btn-dark" type="submit">Enviar</button>
-        <p id="fallback" class="fallback">Si el formulario falla: <a href="mailto:arrublas1208@gmail.com?subject=Contacto%20Portafolio">arrublas1208@gmail.com</a></p>
+      <form id="contact-form" action="https://formspree.io/f/xyyljvpd" method="POST">
+        <label for="name-f" data-t="f_name">Nombre</label><input id="name-f" name="name" type="text" autocomplete="name" required>
+        <label for="email" data-t="f_email">Correo</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+        <label for="message" data-t="f_msg">Mensaje</label><textarea id="message" name="message" rows="5" required></textarea>
+        <button class="pill" type="submit"><span data-t="f_send">Enviar mensaje</span></button>
+        <p id="form-status" role="status"></p>
       </form>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <footer class="site-footer">
-    <p id="footer-text">© 2025 Juan Jose Arrublas Gutierrez • "Construyendo experiencias digitales que inspiran"</p>
-  </footer>
+  <footer class="wrap foot"><p>© 2026 Juan José Arrublas Gutiérrez</p><a href="#inicio" data-t="up">Volver arriba</a></footer>
 
-  <!-- Anime.js (CDN) — motor de animación del hero -->
-  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+  <dialog id="case" aria-labelledby="case-t"><button class="case-x" type="button" aria-label="Cerrar">✕</button><div class="case-body"></div></dialog>
+
   <script src="projects.js"></script>
   <script src="script.js"></script>
+  <script type="module" src="ribbon.js"></script>
 </body>
 </html>
